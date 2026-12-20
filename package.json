@@ -1,0 +1,15 @@
+{
+  "name": "smartlib",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "build": "node server/scripts/run-production-migration.js && node server/scripts/check-production-otp-email.js && node server/scripts/send-bootstrap-invite.js && node server/scripts/clear-production-user-data.js && npm run build --workspace client",
+    "start": "npm run start --workspace server",
+    "migrate:production": "node server/scripts/apply-migration.js 004_discovery_and_activity.sql 005_account_recovery_and_invites.sql"
+  }
+}

@@ -1,0 +1,17 @@
+# Local secrets and runtime artifacts
+server/.env
+client/.env
+client/.env.local
+client/.env.production.local
+server/node_modules/
+client/node_modules/
+client/dist/
+/node_modules/
+/.vercel/
+/public/
+*.log
+npm-debug.log*
+
+.vercel
+.env*
+.codex/
